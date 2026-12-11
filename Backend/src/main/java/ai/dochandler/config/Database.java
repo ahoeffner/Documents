@@ -10,6 +10,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 @Component
 public class Database
 {
+    private static final String DEFAULT_TENANT = "documents";
     private static final String USER_STORE_SCHEMA = "idm";
 
     private final Environment env;
@@ -43,7 +44,7 @@ public class Database
 
         String host = request.getServerName();
         String tenant = env.getProperty("app.hosts." + host);
-        if (tenant == null) throw new IllegalStateException("No tenant mapping for host: " + host);
+        if (tenant == null) tenant = env.getProperty("app.default-tenant", DEFAULT_TENANT);
         return(tenant);
     }
 }

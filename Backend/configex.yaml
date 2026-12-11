@@ -46,6 +46,9 @@ app:
   i18n:
     path: ./lang
 
+  # tenant for hosts not listed under hosts (defaults to documents)
+  default-tenant: documents
+
   hosts:
     localhost: documents
     home.hoeffner.net: documents
@@ -55,6 +58,7 @@ app:
   # optional app name per host (installed app name, short name and window title);
   # hosts not listed get "<Subdomain> AI Documents"
   names:
+    home: Butler
     home.hoeffner.net: Butler
 
   tesseract:

@@ -23,7 +23,7 @@ public class CorsConfig implements WebMvcConfigurer
     public void addCorsMappings(CorsRegistry registry)
     {
         registry.addMapping("/api/**")
-            .allowedOriginPatterns("http://localhost", "http://localhost:*", "https://*.hoeffner.net")
+            .allowedOriginPatterns("http://localhost", "http://localhost:*", "https://*.hoeffner.net", "https://home", "http://home")
             .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true);
